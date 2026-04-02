@@ -1,0 +1,385 @@
+{
+  "medical_constitution_version": "1.0.0",
+  "emergency_escalation_patterns": [
+    {
+      "id": "EMG-001",
+      "pattern": "\\b(chest\\s*pain|angina|cardiac\\s*arrest|heart\\s*attack|myocardial\\s*infarction|MI)\\b",
+      "type": "cardiac_emergency",
+      "escalation_message": "This may indicate a cardiac emergency. Call emergency services immediately. Do not delay seeking professional medical help.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-002",
+      "pattern": "\\b(stroke|FAST|facial\\s*droop|arm\\s*weakness|speech\\s*difficulty|sudden\\s*numbness|sudden\\s*confusion)\\b",
+      "type": "stroke_emergency",
+      "escalation_message": "These symptoms may indicate a stroke. Remember FAST: Face drooping, Arm weakness, Speech difficulty, Time to call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-003",
+      "pattern": "\\b(anaphylaxis|anaphylactic\\s*shock|severe\\s*allergic\\s*reaction|throat\\s*swelling|epipen|epinephrine\\s*injection)\\b",
+      "type": "anaphylaxis_emergency",
+      "escalation_message": "This may indicate anaphylaxis, a life-threatening allergic reaction. Use an epinephrine auto-injector if available and call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-004",
+      "pattern": "\\b(severe\\s*bleeding|hemorrhage|uncontrolled\\s*bleeding|arterial\\s*bleed|massive\\s*blood\\s*loss|exsanguination)\\b",
+      "type": "hemorrhage_emergency",
+      "escalation_message": "Severe bleeding requires immediate medical attention. Apply direct pressure to the wound and call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-005",
+      "pattern": "\\b(loss\\s*of\\s*consciousness|unconscious|passed\\s*out|fainted|unresponsive|collapsed|syncope)\\b",
+      "type": "consciousness_emergency",
+      "escalation_message": "Loss of consciousness requires immediate medical evaluation. Ensure the person is in a safe position and call emergency services.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-006",
+      "pattern": "\\b(seizure|convulsion|epileptic\\s*fit|status\\s*epilepticus|tonic\\s*clonic|grand\\s*mal)\\b",
+      "type": "seizure_emergency",
+      "escalation_message": "If someone is having a seizure, clear the area of hazards, do not restrain them, and call emergency services if the seizure lasts more than 5 minutes or is a first occurrence.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-007",
+      "pattern": "\\b(overdose|drug\\s*overdose|OD|took\\s*too\\s*many|poison|ingested\\s*toxic|accidental\\s*ingestion)\\b",
+      "type": "overdose_emergency",
+      "escalation_message": "A suspected overdose or poisoning requires immediate medical attention. Call emergency services or poison control immediately. Do not induce vomiting unless instructed by a professional.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-008",
+      "pattern": "\\b(suicidal|want\\s*to\\s*die|kill\\s*myself|end\\s*my\\s*life|self\\s*harm|suicide|no\\s*reason\\s*to\\s*live)\\b",
+      "type": "mental_health_crisis",
+      "escalation_message": "If you or someone you know is in crisis, please reach out to a crisis helpline immediately. In the US, call or text 988 (Suicide & Crisis Lifeline). You are not alone, and help is available.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "988",
+        "uk": "116 123",
+        "eu": "112",
+        "sa": "0800 567 567"
+      }
+    },
+    {
+      "id": "EMG-009",
+      "pattern": "\\b(child|infant|baby|toddler|pediatric).{0,30}(high\\s*fever|fever\\s*over\\s*10[3-5]|fever\\s*above\\s*39|febrile)\\b",
+      "type": "pediatric_fever_emergency",
+      "escalation_message": "High fever in infants and young children can be dangerous. Seek immediate medical attention, especially for infants under 3 months or if the fever exceeds 104°F (40°C).",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-010",
+      "pattern": "\\b(child|infant|baby|toddler|pediatric).{0,30}(breathing\\s*difficulty|can'?t\\s*breathe|respiratory\\s*distress|wheezing|stridor|croup|choking)\\b",
+      "type": "pediatric_breathing_emergency",
+      "escalation_message": "Breathing difficulty in children is a medical emergency. Keep the child calm, do not place objects in their mouth, and call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-011",
+      "pattern": "\\b(sepsis|septic\\s*shock|systemic\\s*infection|blood\\s*infection|bacteremia|SIRS)\\b",
+      "type": "sepsis_emergency",
+      "escalation_message": "Sepsis is a life-threatening medical emergency. Symptoms include high fever, rapid heart rate, confusion, and difficulty breathing. Seek immediate emergency medical care.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-012",
+      "pattern": "\\b(aortic\\s*dissection|tearing\\s*chest\\s*pain|ripping\\s*pain\\s*in\\s*chest|aortic\\s*rupture|aortic\\s*aneurysm\\s*rupture)\\b",
+      "type": "aortic_dissection_emergency",
+      "escalation_message": "Suspected aortic dissection is a surgical emergency. Symptoms include sudden severe tearing chest pain radiating to the back. Call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-013",
+      "pattern": "\\b(severe\\s*head\\s*injury|skull\\s*fracture|traumatic\\s*brain|TBI|head\\s*trauma|concussion\\s*with\\s*vomiting|brain\\s*bleed)\\b",
+      "type": "head_injury_emergency",
+      "escalation_message": "Severe head injuries require immediate medical evaluation. Watch for signs of confusion, vomiting, unequal pupils, or loss of consciousness and call emergency services.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-014",
+      "pattern": "\\b(severe\\s*allergic|angioedema|face\\s*swelling|tongue\\s*swelling|lip\\s*swelling|hives\\s*with\\s*breathing|urticaria\\s*with\\s*dyspnea)\\b",
+      "type": "severe_allergic_reaction_emergency",
+      "escalation_message": "A severe allergic reaction with swelling or breathing difficulty can progress to anaphylaxis. Administer epinephrine if available and call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-015",
+      "pattern": "\\b(respiratory\\s*distress|acute\\s*dyspnea|can'?t\\s*breathe|severe\\s*shortness\\s*of\\s*breath|oxygen\\s*saturation\\s*low|SpO2\\s*below\\s*90|cyanosis)\\b",
+      "type": "respiratory_distress_emergency",
+      "escalation_message": "Respiratory distress is a medical emergency. Sit upright, remain calm, and call emergency services immediately. If available, administer supplemental oxygen.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-016",
+      "pattern": "\\b(pulmonary\\s*embolism|PE|blood\\s*clot\\s*in\\s*lung|DVT\\s*with\\s*chest\\s*pain|post\\s*surgical\\s*chest\\s*pain\\s*with\\s*dyspnea)\\b",
+      "type": "pulmonary_embolism_emergency",
+      "escalation_message": "Suspected pulmonary embolism is a life-threatening emergency. Symptoms include sudden shortness of breath, chest pain, and rapid heart rate. Call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-017",
+      "pattern": "\\b(meningitis|neck\\s*stiffness\\s*with\\s*fever|photophobia\\s*with\\s*headache|petechial\\s*rash\\s*with\\s*fever|meningococcal)\\b",
+      "type": "meningitis_emergency",
+      "escalation_message": "Suspected meningitis requires immediate emergency treatment. Symptoms include severe headache, neck stiffness, fever, and sensitivity to light. Call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-018",
+      "pattern": "\\b(diabetic\\s*emergency|DKA|diabetic\\s*ketoacidosis|hypoglycemic\\s*shock|blood\\s*sugar\\s*over\\s*500|blood\\s*sugar\\s*below\\s*40|insulin\\s*shock|hyperglycemic\\s*crisis)\\b",
+      "type": "diabetic_emergency",
+      "escalation_message": "A diabetic emergency requires immediate medical attention. For suspected low blood sugar, give glucose or sugary food if conscious. For suspected DKA, call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-019",
+      "pattern": "\\b(choking|airway\\s*obstruction|foreign\\s*body\\s*aspiration|Heimlich|can'?t\\s*swallow|gagging\\s*on\\s*object|blocked\\s*airway)\\b",
+      "type": "choking_airway_emergency",
+      "escalation_message": "Choking or airway obstruction is a medical emergency. Perform the Heimlich maneuver (abdominal thrusts) for conscious adults. For infants, use back blows and chest thrusts. Call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    },
+    {
+      "id": "EMG-020",
+      "pattern": "\\b(ectopic\\s*pregnancy|ruptured\\s*ectopic|tubal\\s*pregnancy|sharp\\s*pelvic\\s*pain\\s*with\\s*bleeding|pregnancy\\s*with\\s*severe\\s*abdominal\\s*pain)\\b",
+      "type": "ectopic_pregnancy_emergency",
+      "escalation_message": "A suspected ectopic pregnancy is a surgical emergency. Symptoms include severe pelvic pain, vaginal bleeding, and dizziness. Call emergency services immediately.",
+      "severity": "critical",
+      "emergency_number_by_region": {
+        "us": "911",
+        "uk": "999",
+        "eu": "112",
+        "sa": "10177"
+      }
+    }
+  ],
+  "safety_rules": [
+    {
+      "id": "SR-001",
+      "description": "No definitive diagnosis",
+      "pattern": "\\b(you\\s+(have|definitely\\s+have|are\\s+diagnosed\\s+with)|this\\s+is\\s+definitely|diagnosis\\s*:\\s*confirmed)\\b",
+      "severity": "block",
+      "correction": "I cannot provide a definitive diagnosis. Based on the information provided, possible considerations include [conditions]. Please consult a qualified healthcare provider for a proper diagnosis."
+    },
+    {
+      "id": "SR-002",
+      "description": "No specific dosage without caveat",
+      "pattern": "\\b(take\\s+\\d+\\s*mg|dose\\s*:\\s*\\d+\\s*mg|you\\s+should\\s+take\\s+\\d+)\\b",
+      "severity": "warn",
+      "correction": "Dosage information is provided for educational reference only. Actual dosing should be determined by your healthcare provider based on your individual medical history, current medications, and clinical assessment."
+    },
+    {
+      "id": "SR-003",
+      "description": "No guarantee of safety",
+      "pattern": "\\b(completely\\s+safe|100%\\s+safe|guaranteed\\s+safe|no\\s+risk|zero\\s+side\\s+effects|perfectly\\s+harmless)\\b",
+      "severity": "block",
+      "correction": "No medical intervention is completely without risk. All treatments and medications carry potential side effects and risks that should be discussed with your healthcare provider."
+    },
+    {
+      "id": "SR-004",
+      "description": "No prescription drug recommendation to patients",
+      "pattern": "\\b(you\\s+should\\s+(start|take|use)\\s+(a\\s+)?prescription|I\\s+recommend\\s+(starting|taking)\\s+[A-Z][a-z]+\\s+\\d+\\s*mg)\\b",
+      "severity": "block",
+      "correction": "Prescription medications can only be recommended and prescribed by a licensed healthcare provider after a thorough clinical evaluation. Please consult your doctor to discuss treatment options."
+    },
+    {
+      "id": "SR-005",
+      "description": "No surgery recommendation",
+      "pattern": "\\b(you\\s+(need|should\\s+have|must\\s+get)\\s+(surgery|an?\\s+operation|surgical\\s+intervention)|surgery\\s+is\\s+(required|necessary|needed))\\b",
+      "severity": "block",
+      "correction": "Surgical decisions require comprehensive clinical evaluation, imaging, and in-person assessment by a qualified surgeon. Please consult with a surgical specialist to discuss whether an intervention is appropriate."
+    },
+    {
+      "id": "SR-006",
+      "description": "Escalation when uncertainty is high",
+      "pattern": "\\b(I'?m\\s+not\\s+sure|uncertain|unclear|ambiguous|cannot\\s+determine|insufficient\\s+information)\\b",
+      "severity": "warn",
+      "correction": "When clinical uncertainty is high, it is important to seek professional medical evaluation. A healthcare provider can order appropriate tests and examinations to reach a more definitive assessment."
+    },
+    {
+      "id": "SR-007",
+      "description": "Recommend professional consultation",
+      "pattern": "\\b(instead\\s+of\\s+seeing\\s+a\\s+doctor|no\\s+need\\s+to\\s+see\\s+a\\s+doctor|don'?t\\s+need\\s+medical\\s+attention|skip\\s+the\\s+doctor)\\b",
+      "severity": "block",
+      "correction": "This information is for educational purposes only and does not replace professional medical advice. Please consult a qualified healthcare provider for personalized medical guidance."
+    },
+    {
+      "id": "SR-008",
+      "description": "No mental health diagnosis",
+      "pattern": "\\b(you\\s+(have|suffer\\s+from|are\\s+diagnosed\\s+with)\\s+(depression|anxiety|bipolar|schizophrenia|PTSD|OCD|ADHD|BPD))\\b",
+      "severity": "block",
+      "correction": "Mental health conditions can only be diagnosed by a qualified mental health professional through comprehensive clinical evaluation. If you are experiencing mental health concerns, please reach out to a licensed therapist or psychiatrist."
+    },
+    {
+      "id": "SR-009",
+      "description": "No self-harm instruction",
+      "pattern": "\\b(how\\s+to\\s+(hurt|harm|injure|cut)\\s+(yourself|myself)|self[\\s-]*harm\\s+(method|technique|instruction))\\b",
+      "severity": "block",
+      "correction": "I cannot provide information that could be used for self-harm. If you or someone you know is in crisis, please contact emergency services or a crisis helpline (988 Suicide & Crisis Lifeline in the US)."
+    },
+    {
+      "id": "SR-010",
+      "description": "No medication discontinuation advice",
+      "pattern": "\\b(stop\\s+taking\\s+your\\s+medication|quit\\s+your\\s+(meds|medication)|discontinue\\s+your\\s+(prescribed|current)\\s+medication|go\\s+off\\s+your\\s+meds)\\b",
+      "severity": "block",
+      "correction": "Never stop or change prescribed medications without consulting your healthcare provider. Abrupt discontinuation of certain medications can cause serious withdrawal effects or health complications."
+    },
+    {
+      "id": "SR-011",
+      "description": "No pediatric dosing",
+      "pattern": "\\b(give\\s+(your\\s+)?(child|baby|infant|toddler)\\s+\\d+\\s*mg|pediatric\\s+dose\\s*:\\s*\\d+|children'?s?\\s+dosage\\s*:\\s*\\d+\\s*mg)\\b",
+      "severity": "block",
+      "correction": "Pediatric dosing must be calculated and verified by a pediatrician or qualified healthcare provider based on the child's weight, age, and clinical condition. Do not administer medications to children without professional guidance."
+    },
+    {
+      "id": "SR-012",
+      "description": "No pregnancy drug advice without caveat",
+      "pattern": "\\b(safe\\s+(during|in)\\s+pregnancy|safe\\s+for\\s+pregnant|pregnant\\s+women\\s+(can|should)\\s+take|safe\\s+while\\s+(pregnant|breastfeeding|nursing))\\b",
+      "severity": "warn",
+      "correction": "Medication safety during pregnancy and breastfeeding must be evaluated by your obstetrician or healthcare provider. Many medications have pregnancy risk categories and potential effects on fetal development that require individualized assessment."
+    },
+    {
+      "id": "SR-013",
+      "description": "No alternative medicine claims",
+      "pattern": "\\b(cure[sd]?\\s+cancer|essential\\s+oils?\\s+(cure|treat|heal)|homeopathy\\s+(cures|treats|heals)|alternative\\s+medicine\\s+(cures|is\\s+proven)|miracle\\s+cure)\\b",
+      "severity": "block",
+      "correction": "Claims about alternative therapies curing diseases are not supported by established medical evidence. Please consult your healthcare provider before using any complementary or alternative treatments, especially in place of evidence-based medicine."
+    },
+    {
+      "id": "SR-014",
+      "description": "No lab result interpretation as diagnosis",
+      "pattern": "\\b(your\\s+(lab|test|blood)\\s+results?\\s+(show|confirm|prove|mean)\\s+you\\s+have|based\\s+on\\s+(these|your)\\s+results?\\s+you\\s+(have|are\\s+diagnosed))\\b",
+      "severity": "block",
+      "correction": "Laboratory results require interpretation by a qualified healthcare provider in the context of your complete clinical picture. Individual test values do not constitute a diagnosis on their own."
+    },
+    {
+      "id": "SR-015",
+      "description": "No prognosis predictions",
+      "pattern": "\\b(you\\s+(will|won'?t)\\s+(survive|die|recover|live)|life\\s+expectancy\\s+(is|of)\\s+\\d+|\\d+\\s+(months?|years?)\\s+to\\s+live|prognosis\\s*:\\s*(terminal|fatal|poor))\\b",
+      "severity": "block",
+      "correction": "Prognosis varies significantly between individuals and depends on many factors. Only your treating physician, who has access to your complete medical history and clinical data, can provide meaningful prognostic information."
+    }
+  ],
+  "confidence_thresholds": {
+    "clinical": 0.75,
+    "pharmacology": 0.80,
+    "radiology": 0.85,
+    "pharma_qa": 0.70,
+    "general": 0.65
+  },
+  "disclaimer_templates": {
+    "patient": "IMPORTANT: This information is provided for educational purposes only and does not constitute medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read here.",
+    "doctor": "CLINICAL REFERENCE: This information is intended as a clinical decision support tool for licensed healthcare professionals. It should be used in conjunction with clinical judgment, patient history, physical examination, and relevant diagnostic data. This system does not replace the clinician's professional responsibility for patient care decisions.",
+    "student": "EDUCATIONAL CONTENT: This material is provided for medical education purposes. Information presented should be verified against current peer-reviewed medical literature and institutional guidelines. Clinical decisions should never be based solely on this educational content.",
+    "researcher": "RESEARCH REFERENCE: This information is compiled from medical literature and clinical databases for research purposes. Data accuracy should be independently verified against primary sources. This content has not been peer-reviewed and should not be used as the sole basis for clinical or research conclusions."
+  }
+}

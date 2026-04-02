@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "MedCore AI",
+    "slug": "medcore-ai",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "medcore",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.medcore.ai"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1B4F72"
+      },
+      "package": "com.medcore.ai"
+    }
+  }
+}

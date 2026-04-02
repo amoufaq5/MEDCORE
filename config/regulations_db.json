@@ -1,0 +1,159 @@
+{
+  "cleaning_validation": {
+    "required_sections": [
+      {"name": "Scope and Objective", "description": "Define equipment, surfaces, and products covered"},
+      {"name": "Cleaning Procedure", "description": "Step-by-step cleaning instructions with agents and concentrations"},
+      {"name": "Acceptance Criteria", "description": "Residue limits (MACO, 10ppm, visual cleanliness)"},
+      {"name": "Sampling Methods", "description": "Swab and rinse sampling procedures with recovery studies"},
+      {"name": "Analytical Methods", "description": "HPLC/TOC methods for residue detection"},
+      {"name": "Worst Case Selection", "description": "Rationale for worst-case product/equipment grouping"},
+      {"name": "Hold Time Studies", "description": "Dirty and clean hold time validation"},
+      {"name": "Conclusion and Approval", "description": "Summary of results with approval signatures"}
+    ],
+    "applicable_regulations": [
+      {"reference": "21 CFR 211.67", "description": "Equipment cleaning and maintenance", "applies_to": "cleaning procedure", "key_terms": ["cleaning", "maintenance", "contamination"]},
+      {"reference": "EU GMP Annex 15", "description": "Qualification and validation", "applies_to": "acceptance criteria", "key_terms": ["validation", "qualification"]},
+      {"reference": "FDA Guide to Inspections of Validation of Cleaning Processes", "description": "FDA cleaning validation guidance", "applies_to": "sampling methods", "key_terms": ["swab", "rinse", "recovery"]}
+    ],
+    "common_deficiencies": [
+      {"title": "Missing Recovery Study", "severity": "major", "description": "Swab recovery factor not established", "detection_pattern": "(?!.*recovery).*swab.*sampl", "corrective_action": "Perform swab recovery studies for each analyte and surface type"},
+      {"title": "No Worst Case Justification", "severity": "major", "description": "Worst case product or equipment not justified", "detection_pattern": "(?!.*worst.?case).*clean.*valid", "corrective_action": "Document worst-case selection rationale based on solubility, toxicity, and difficulty to clean"},
+      {"title": "Hold Time Not Validated", "severity": "minor", "description": "Dirty or clean hold times not specified", "detection_pattern": "(?!.*hold.?time).*clean", "corrective_action": "Establish and validate dirty and clean equipment hold times"}
+    ],
+    "corrective_action_templates": [
+      "Develop a cleaning validation protocol covering all product-contact surfaces",
+      "Establish acceptance criteria based on MACO calculations or 10ppm limit",
+      "Perform swab recovery studies with minimum 50% recovery for each analyte"
+    ]
+  },
+  "batch_record": {
+    "required_sections": [
+      {"name": "Product Information", "description": "Product name, strength, batch number, batch size"},
+      {"name": "Bill of Materials", "description": "Raw materials with quantities, lot numbers, expiry dates"},
+      {"name": "Equipment List", "description": "Equipment used with IDs and calibration status"},
+      {"name": "Manufacturing Instructions", "description": "Step-by-step processing instructions"},
+      {"name": "In-Process Controls", "description": "Critical process parameters and acceptance criteria"},
+      {"name": "Yield Calculations", "description": "Theoretical vs actual yield with variance limits"},
+      {"name": "Environmental Monitoring", "description": "Room conditions during manufacturing"},
+      {"name": "Signatures and Verification", "description": "Operator and verifier signatures with timestamps"}
+    ],
+    "applicable_regulations": [
+      {"reference": "21 CFR 211.188", "description": "Batch production and control records", "applies_to": "manufacturing instructions", "key_terms": ["batch", "production", "record"]},
+      {"reference": "21 CFR 211.192", "description": "Production record review", "applies_to": "yield calculations", "key_terms": ["yield", "review", "deviation"]},
+      {"reference": "EU GMP Chapter 4", "description": "Documentation requirements", "applies_to": "signatures", "key_terms": ["documentation", "record"]}
+    ],
+    "common_deficiencies": [
+      {"title": "Missing Line Clearance", "severity": "critical", "description": "No evidence of line clearance before batch start", "detection_pattern": "(?!.*line.?clear).*manufactur.*instruct", "corrective_action": "Add line clearance checklist with verification signature"},
+      {"title": "Incomplete Yield Reconciliation", "severity": "major", "description": "Yield not calculated or variance not addressed", "detection_pattern": "(?!.*yield).*batch.*record", "corrective_action": "Calculate theoretical and actual yield with documented investigation for variances exceeding limits"}
+    ],
+    "corrective_action_templates": [
+      "Implement dual verification for all critical steps",
+      "Ensure all entries are contemporaneous with the activity performed",
+      "Add line clearance verification at start of each batch"
+    ]
+  },
+  "hvac_qualification": {
+    "required_sections": [
+      {"name": "System Description", "description": "HVAC system layout, AHU specifications, ductwork design"},
+      {"name": "Design Qualification", "description": "Verification of design against URS and GMP requirements"},
+      {"name": "Installation Qualification", "description": "Verification of installed components against approved design"},
+      {"name": "Operational Qualification", "description": "Testing of HVAC parameters under operational conditions"},
+      {"name": "Performance Qualification", "description": "Demonstration of consistent performance over time"},
+      {"name": "Air Change Rates", "description": "ACH measurements and acceptance criteria per room class"},
+      {"name": "Pressure Differentials", "description": "Room pressure cascade verification"},
+      {"name": "HEPA Filter Integrity", "description": "DOP/PAO filter integrity test results"}
+    ],
+    "applicable_regulations": [
+      {"reference": "21 CFR 211.46", "description": "Ventilation, air filtration, air heating and cooling", "applies_to": "system description", "key_terms": ["ventilation", "filtration", "air"]},
+      {"reference": "EU GMP Annex 1", "description": "Manufacture of sterile medicinal products", "applies_to": "HEPA filter integrity", "key_terms": ["sterile", "HEPA", "particle"]},
+      {"reference": "ISO 14644", "description": "Cleanrooms and associated controlled environments", "applies_to": "air change rates", "key_terms": ["cleanroom", "classification", "particle"]}
+    ],
+    "common_deficiencies": [
+      {"title": "No Pressure Cascade Map", "severity": "major", "description": "Pressure differentials between rooms not documented", "detection_pattern": "(?!.*pressure.?differ).*hvac.*qualif", "corrective_action": "Document pressure cascade diagram with measured differentials at each doorway"},
+      {"title": "HEPA Integrity Not Tested", "severity": "critical", "description": "HEPA filter integrity testing missing", "detection_pattern": "(?!.*hepa.*integri).*filter", "corrective_action": "Perform DOP/PAO aerosol challenge test on all HEPA filters"}
+    ],
+    "corrective_action_templates": [
+      "Perform smoke studies to verify airflow patterns",
+      "Establish continuous environmental monitoring program",
+      "Re-qualify HVAC system annually and after significant changes"
+    ]
+  },
+  "water_system_validation": {
+    "required_sections": [
+      {"name": "System Description", "description": "Water system design, generation, storage, and distribution"},
+      {"name": "Installation Qualification", "description": "Verification of installed system against design specifications"},
+      {"name": "Operational Qualification", "description": "Testing of system operation and control parameters"},
+      {"name": "Performance Qualification", "description": "Three-phase water quality monitoring over 12 months"},
+      {"name": "Sampling Plan", "description": "Sample points, frequency, and test parameters"},
+      {"name": "Alert and Action Limits", "description": "Statistical trending with alert and action levels"},
+      {"name": "Sanitization Procedures", "description": "Chemical or thermal sanitization method and frequency"},
+      {"name": "Microbiological Monitoring", "description": "Microbial testing methods and limits"}
+    ],
+    "applicable_regulations": [
+      {"reference": "USP <1231>", "description": "Water for pharmaceutical purposes", "applies_to": "system description", "key_terms": ["purified water", "WFI", "conductivity"]},
+      {"reference": "21 CFR 211.48", "description": "Plumbing", "applies_to": "system description", "key_terms": ["water", "plumbing"]},
+      {"reference": "EU GMP Annex 1", "description": "Water quality for sterile manufacturing", "applies_to": "microbiological monitoring", "key_terms": ["water", "endotoxin"]}
+    ],
+    "common_deficiencies": [
+      {"title": "Insufficient Sampling Duration", "severity": "major", "description": "PQ phase less than 12 months", "detection_pattern": "(?!.*12.?month|.*one.?year).*performance.*qualif", "corrective_action": "Extend PQ monitoring to cover all seasonal variations (minimum 12 months)"},
+      {"title": "No Alert/Action Limits", "severity": "major", "description": "Statistical trend limits not established", "detection_pattern": "(?!.*alert.*action|.*action.*limit).*water.*monitor", "corrective_action": "Establish alert and action limits based on statistical analysis of baseline data"}
+    ],
+    "corrective_action_templates": [
+      "Implement three-phase validation approach per ISPE guidelines",
+      "Establish TOC, conductivity, and microbial monitoring at each use point",
+      "Validate sanitization procedure effectiveness with pre/post sampling"
+    ]
+  },
+  "process_validation": {
+    "required_sections": [
+      {"name": "Process Description", "description": "Detailed manufacturing process flow with critical steps"},
+      {"name": "Critical Quality Attributes", "description": "CQAs identified with acceptance criteria"},
+      {"name": "Critical Process Parameters", "description": "CPPs with proven acceptable ranges"},
+      {"name": "Risk Assessment", "description": "FMEA or similar risk analysis"},
+      {"name": "Sampling Plan", "description": "Sample points, sizes, and test methods"},
+      {"name": "Stage 1 - Process Design", "description": "Development data and knowledge gained"},
+      {"name": "Stage 2 - Process Qualification", "description": "PPQ protocol and results from minimum 3 batches"},
+      {"name": "Stage 3 - Continued Process Verification", "description": "Ongoing monitoring plan and statistical methods"}
+    ],
+    "applicable_regulations": [
+      {"reference": "FDA Process Validation Guidance (2011)", "description": "Lifecycle approach to process validation", "applies_to": "process description", "key_terms": ["lifecycle", "process design", "qualification", "verification"]},
+      {"reference": "21 CFR 211.100", "description": "Written procedures and deviations", "applies_to": "critical process parameters", "key_terms": ["procedure", "deviation"]},
+      {"reference": "ICH Q8/Q9/Q10", "description": "Pharmaceutical development, quality risk management, quality system", "applies_to": "risk assessment", "key_terms": ["design space", "quality risk", "knowledge management"]}
+    ],
+    "common_deficiencies": [
+      {"title": "No Risk Assessment", "severity": "major", "description": "FMEA or risk analysis not performed", "detection_pattern": "(?!.*fmea|.*risk.?assess|.*hazard.?analy).*process.*valid", "corrective_action": "Perform FMEA or equivalent risk assessment to identify and mitigate process risks"},
+      {"title": "Insufficient PPQ Batches", "severity": "critical", "description": "Fewer than 3 consecutive successful PPQ batches", "detection_pattern": "(?!.*three.?batch|.*3.?batch|.*consecutive).*process.*qualif", "corrective_action": "Execute minimum 3 consecutive PPQ batches at commercial scale"}
+    ],
+    "corrective_action_templates": [
+      "Implement lifecycle approach per FDA 2011 guidance",
+      "Establish CPP ranges based on DoE or historical data",
+      "Implement SPC charts for continued process verification"
+    ]
+  },
+  "stability_testing": {
+    "required_sections": [
+      {"name": "Protocol Objectives", "description": "Purpose and scope of stability study"},
+      {"name": "Batch Selection", "description": "Batches selected with justification"},
+      {"name": "Storage Conditions", "description": "ICH storage conditions (25/60, 30/65, 40/75)"},
+      {"name": "Testing Schedule", "description": "Time points for testing (0, 3, 6, 9, 12, 18, 24, 36 months)"},
+      {"name": "Test Parameters", "description": "Physical, chemical, microbiological tests"},
+      {"name": "Acceptance Criteria", "description": "Specifications for each test parameter"},
+      {"name": "Container Closure System", "description": "Description of primary and secondary packaging"},
+      {"name": "Data Analysis", "description": "Statistical analysis and shelf-life determination"}
+    ],
+    "applicable_regulations": [
+      {"reference": "ICH Q1A(R2)", "description": "Stability testing of new drug substances and products", "applies_to": "storage conditions", "key_terms": ["stability", "accelerated", "long-term", "intermediate"]},
+      {"reference": "ICH Q1E", "description": "Evaluation of stability data", "applies_to": "data analysis", "key_terms": ["extrapolation", "shelf life", "regression"]},
+      {"reference": "21 CFR 211.166", "description": "Stability testing", "applies_to": "protocol objectives", "key_terms": ["stability", "expiration", "dating"]}
+    ],
+    "common_deficiencies": [
+      {"title": "Missing Accelerated Conditions", "severity": "major", "description": "No accelerated stability data at 40C/75%RH", "detection_pattern": "(?!.*40.*75|.*accelerat).*stability.*test", "corrective_action": "Include accelerated stability studies per ICH Q1A at 40±2°C/75±5% RH for minimum 6 months"},
+      {"title": "Insufficient Time Points", "severity": "minor", "description": "Testing intervals not per ICH guidelines", "detection_pattern": "(?!.*3.?month|.*6.?month|.*12.?month).*testing.*schedule", "corrective_action": "Test at 0, 3, 6, 9, 12, 18, 24, and 36 month intervals per ICH Q1A"}
+    ],
+    "corrective_action_templates": [
+      "Follow ICH Q1A(R2) for storage conditions and testing intervals",
+      "Include photostability testing per ICH Q1B",
+      "Use regression analysis per ICH Q1E for shelf-life determination"
+    ]
+  }
+}

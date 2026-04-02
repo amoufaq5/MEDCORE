@@ -1,0 +1,33 @@
+# MedCore AI - Training Pipeline Dependencies
+# Tested on CUDA 12.1 / Python 3.11 / A100 80GB
+
+# Core ML
+torch>=2.2.0
+transformers==4.40.0
+accelerate==0.29.0
+peft==0.10.0
+trl==0.8.6
+bitsandbytes==0.43.1
+datasets==2.19.0
+flash-attn>=2.5.0
+deepspeed==0.14.2
+
+# Experiment tracking
+wandb
+
+# Evaluation
+evaluate
+scikit-learn
+
+# Tokenizers / serialization
+sentencepiece
+protobuf
+
+# Hub / data
+huggingface_hub
+aiohttp
+pandas
+tqdm
+
+# Deduplication
+datasketch
