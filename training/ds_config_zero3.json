@@ -6,7 +6,9 @@
     "stage": 3,
     "offload_optimizer": {
       "device": "cpu",
-      "pin_memory": true
+      "pin_memory": true,
+      "buffer_count": 8,
+      "fast_init": true
     },
     "offload_param": {
       "device": "none"
@@ -14,17 +16,21 @@
     "overlap_comm": true,
     "contiguous_gradients": true,
     "sub_group_size": 1000000000,
-    "reduce_bucket_size": "auto",
-    "stage3_prefetch_bucket_size": "auto",
-    "stage3_param_persistence_threshold": "auto",
-    "stage3_max_live_parameters": 1000000000,
-    "stage3_max_reuse_distance": 1000000000,
-    "stage3_gather_16bit_weights_on_model_save": true
+    "reduce_bucket_size": 500000000,
+    "stage3_prefetch_bucket_size": 500000000,
+    "stage3_param_persistence_threshold": 1000000,
+    "stage3_max_live_parameters": 2000000000,
+    "stage3_max_reuse_distance": 2000000000,
+    "stage3_gather_16bit_weights_on_model_save": true,
+    "round_robin_gradients": true
   },
-  "gradient_accumulation_steps": 16,
+  "gradient_accumulation_steps": 8,
   "gradient_clipping": 1.0,
-  "steps_per_print": 25,
+  "steps_per_print": 10,
   "train_batch_size": "auto",
-  "train_micro_batch_size_per_gpu": 1,
-  "wall_clock_breakdown": false
+  "train_micro_batch_size_per_gpu": 2,
+  "wall_clock_breakdown": false,
+  "comms_logger": {
+    "enabled": false
+  }
 }
