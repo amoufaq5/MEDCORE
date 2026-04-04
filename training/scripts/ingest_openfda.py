@@ -138,8 +138,8 @@ def fetch_adverse_events(api_key: str, max_records: int = 5000, output_dir: Path
 
 def main():
     parser = argparse.ArgumentParser(description="Ingest OpenFDA drug data")
-    parser.add_argument("--max-labels", type=int, default=10000)
-    parser.add_argument("--max-events", type=int, default=5000)
+    parser.add_argument("--max-labels", type=int, default=150000)
+    parser.add_argument("--max-events", type=int, default=200000)
     parser.add_argument("--output-dir", type=str, default="data/raw")
     args = parser.parse_args()
 

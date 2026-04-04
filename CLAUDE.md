@@ -17,8 +17,9 @@ MedCore AI is a multi-component medical AI platform with the following structure
 - **Redis 7.2** - Caching, session store, pub/sub
 
 ### ML Models
-- Base: Mistral-7B with medical LoRA adapters
+- Base: Mixtral-8x7B-v0.1 (46.7B params, sparse MoE) — full fine-tuning
 - Router: DeBERTa-v3-base for intent classification / specialty routing
+- Training: DeepSpeed ZeRO Stage 3 on 8x A100 80GB, 2-3M examples
 - Inference: Local or RunPod serverless
 
 ## Architecture Decisions
@@ -26,7 +27,7 @@ MedCore AI is a multi-component medical AI platform with the following structure
 - HIPAA-first design: all PHI encrypted at rest (pgcrypto) and in transit
 - FHIR R4 compliant data model for interoperability
 - Hybrid DB: Postgres for relational + Mongo for documents
-- LoRA fine-tuning to keep model weights small and deployable
+- Full fine-tuning of Mixtral-8x7B with DeepSpeed ZeRO-3 for maximum quality
 - DeBERTa router to classify queries before dispatching to specialist adapters
 - Docker Compose for local dev; Kubernetes planned for production
 

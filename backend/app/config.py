@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     AWS_HEALTHLAKE_DATASTORE_ID: str = ""
 
     # Model
-    MODEL_PATH: str = "./checkpoints/medcore-v1/merged_model"
+    MODEL_PATH: str = "./checkpoints/medcore-v2"
     ROUTER_MODEL_PATH: str = "./checkpoints/router/deberta-medical"
     USE_LOCAL_MODEL: bool = False
     MODEL_INFERENCE_ENDPOINT: str = ""

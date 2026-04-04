@@ -1,16 +1,18 @@
 # MedCore AI - Training Pipeline Dependencies
-# Tested on CUDA 12.1 / Python 3.11 / A100 80GB
+# Tested on CUDA 12.1 / Python 3.11 / 8x A100 80GB
+# For full fine-tuning of Mixtral-8x7B (46.7B params)
 
 # Core ML
 torch>=2.2.0
 transformers==4.40.0
 accelerate==0.29.0
-peft==0.10.0
 trl==0.8.6
-bitsandbytes==0.43.1
 datasets==2.19.0
 flash-attn>=2.5.0
+
+# Distributed training (DeepSpeed ZeRO Stage 3)
 deepspeed==0.14.2
+mpi4py
 
 # Experiment tracking
 wandb

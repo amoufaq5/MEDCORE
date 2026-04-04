@@ -24,6 +24,20 @@ DEFAULT_QUERIES = [
     "pediatrics[MeSH]",
     "surgery[MeSH]",
     "pathology[MeSH]",
+    "infectious diseases[MeSH]",
+    "endocrinology[MeSH]",
+    "gastroenterology[MeSH]",
+    "pulmonary medicine[MeSH]",
+    "nephrology[MeSH]",
+    "rheumatology[MeSH]",
+    "hematology[MeSH]",
+    "dermatology[MeSH]",
+    "ophthalmology[MeSH]",
+    "obstetrics[MeSH]",
+    "geriatrics[MeSH]",
+    "critical care[MeSH]",
+    "anesthesiology[MeSH]",
+    "immunology[MeSH]",
 ]
 
 
@@ -145,7 +159,7 @@ def load_existing_pmids(output_dir: Path) -> set[str]:
 def main():
     parser = argparse.ArgumentParser(description="Ingest PubMed articles")
     parser.add_argument("--queries", nargs="+", default=DEFAULT_QUERIES, help="MeSH search queries")
-    parser.add_argument("--max-per-query", type=int, default=5000, help="Max articles per query")
+    parser.add_argument("--max-per-query", type=int, default=50000, help="Max articles per query")
     parser.add_argument("--output-dir", type=str, default="data/raw", help="Output directory")
     args = parser.parse_args()
 
